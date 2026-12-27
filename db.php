@@ -29,8 +29,8 @@ $user = rawurldecode($parts["user"]);
 $password = rawurldecode($parts["pass"]);
 
 try {
-    $pdo = new PDO(
-        "pgsql:host={$host};port={$port};dbname={$dbname}",
+    $db = new PDO(
+        "pgsql:host={$host};port={$port};dbname={$dbname};sslmode=require",
         $user,
         $password,
         [
@@ -38,6 +38,9 @@ try {
             PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
         ]
     );
+
+    // Keep the older $pdo variable available for any existing pages.
+    $pdo = $db;
 } catch (PDOException $e) {
     error_log("PostgreSQL connection failed: " . $e->getMessage());
     http_response_code(500);
