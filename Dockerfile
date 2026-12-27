@@ -10,10 +10,9 @@ RUN unzip -oq /tmp/school_site.zip -d /var/www/html \
     && rm /tmp/school_site.zip \
     && chown -R www-data:www-data /var/www/html
 
-# Keep the shared database connector available at the document root.
+# Use the PostgreSQL-compatible backend maintained at the repository root.
 COPY db.php /var/www/html/db.php
-COPY dp.php /var/www/html/dp.php
-COPY test.php /var/www/html/test.php
+COPY api.php /var/www/html/api.php
 
 ENV PORT=10000
 RUN sed -i 's/Listen 80/Listen 10000/' /etc/apache2/ports.conf \
